@@ -42,9 +42,9 @@ struct PatternRecognitionView: View {
     @State private var selected: String = ""
     @State private var feedback: String = ""
 
-    private let prompt = "Given an array and a target, return indices of two numbers that add up to the target."
-    private let choices = ["Hash Map", "Two Pointers", "Sliding Window", "Binary Search"]
-    private let answer = "Hash Map"
+    private let prompt = DSAAlgorithms.twoSumPrompt
+    private let choices = DSAAlgorithms.patternChoices
+    private let answer = DSAAlgorithms.twoSumPatternAnswer
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -131,19 +131,9 @@ struct TwoSumChoiceView: View {
     func solve(nums: [Int], target: Int) -> [Int] {
         switch solution {
         case .bruteForce:
-            for i in 0..<nums.count {
-                for j in (i+1)..<nums.count where nums[i] + nums[j] == target {
-                    return [i, j]
-                }
-            }
-            return []
+            return DSAAlgorithms.twoSumBruteForce(nums: nums, target: target)
         case .hashMap:
-            var map = [Int: Int]()
-            for (i, n) in nums.enumerated() {
-                if let j = map[target - n] { return [j, i] }
-                map[n] = i
-            }
-            return []
+            return DSAAlgorithms.twoSumHashMap(nums: nums, target: target)
         }
     }
 }

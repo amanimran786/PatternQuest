@@ -21,6 +21,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Run DSA logic tests
+        run: |
+          xcrun swift DSAConqueror/DSAAlgorithms.swift Tests/dsa_logic_tests.swift
+
       - name: Build app
         run: |
           xcodebuild \
