@@ -2,7 +2,7 @@
 //  DSAConquerorApp.swift
 //  DSAConqueror
 //
-//  Created by Aman Imran on 2/25/26.
+//  Minimal app entry that launches the Game tab.
 //
 
 import SwiftUI
@@ -11,7 +11,7 @@ import SwiftUI
 struct DSAConquerorApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppTabView()
         }
     }
 }

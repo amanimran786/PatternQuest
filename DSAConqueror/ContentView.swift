@@ -10,6 +10,7 @@ import RealityKit
 
 struct ContentView: View {
     let boxEntity = Entity()
+    @State private var showWelcome: Bool = true
 
     var body: some View {
         ZStack {
@@ -43,6 +44,37 @@ struct ContentView: View {
                 Text("Tap the cube to spin!")
                 #endif
             }.padding()
+            
+            if showWelcome {
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+                    .zIndex(1)
+
+                VStack(spacing: 16) {
+                    Text("Welcome to DSA Game")
+                        .font(.largeTitle.bold())
+                        .multilineTextAlignment(.center)
+                    Text("Tap Get Started to explore levels, practice challenges, and visualizers.")
+                        .font(.body)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                    Button(action: { withAnimation { showWelcome = false } }) {
+                        Text("Get Started")
+                            .font(.headline)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 10)
+                            .background(Color.accentColor)
+                            .foregroundColor(.white)
+                            .clipShape(Capsule())
+                    }
+                }
+                .padding()
+                .frame(maxWidth: 420)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .padding()
+                .zIndex(2)
+            }
         }
     }
 
