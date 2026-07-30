@@ -14,7 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  logic-tests:
+    name: Logic tests
     runs-on: macos-latest
 
     steps:
@@ -23,9 +24,28 @@ jobs:
 
       - name: Run DSA logic tests
         run: |
-          xcrun swift DSAConqueror/DSAAlgorithms.swift Tests/dsa_logic_tests.swift
+          # Compiled rather than interpreted on purpose. `swift a.swift b.swift`
+          # only runs the FIRST file and silently ignores the rest, so the old
+          # script-mode invocation exited 0 without evaluating any assertions.
+          #
+          # `find` rather than a glob: Core/ has subdirectories, and
+          # Core/*.swift would silently miss every one of them.
+          xcrun swiftc -swift-version 5 \
+            $(find DSAConqueror/Core -name '*.swift') \
+            Tests/dsa_logic_tests.swift \
+            -o "${RUNNER_TEMP}/dsa-logic-tests"
+          "${RUNNER_TEMP}/dsa-logic-tests"
 
-      - name: Build app
+  build:
+    name: Build
+    runs-on: macos-latest
+    needs: logic-tests
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build app (device)
         run: |
           xcodebuild \
             -project DSAConqueror.xcodeproj \
@@ -35,12 +55,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Build app (Simulator)
+      - name: Build app (simulator)
         run: |
+          # A generic simulator destination avoids pinning to a device name that
+          # disappears whenever the runner image bumps Xcode.
           xcodebuild \
             -project DSAConqueror.xcodeproj \
             -scheme DSAConqueror \
             -configuration Debug \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build

@@ -2,7 +2,7 @@
 //  DSAConquerorApp.swift
 //  DSAConqueror
 //
-//  Minimal app entry that launches the Game tab.
+//  App entry. RootView owns the progress store and the onboarding gate.
 //
 
 import SwiftUI
@@ -11,7 +11,7 @@ import SwiftUI
 struct DSAConquerorApp: App {
     var body: some Scene {
         WindowGroup {
-            AppTabView()
+            RootView()
         }
     }
 }
